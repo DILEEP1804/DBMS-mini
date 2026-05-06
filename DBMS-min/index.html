@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Management System</title>
+  <meta name="description" content="Dashboard for the Online Quiz Management System.">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Quiz Admin</div>
+    <ul class="nav-menu">
+      <li class="nav-item active" onclick="navigateTo('dashboard', this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+        </svg>
+        Dashboard
+      </li>
+      <li class="nav-item" onclick="navigateTo('add-quiz', this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        Add Quiz
+      </li>
+      <li class="nav-item" onclick="navigateTo('view-questions', this); fetchQuestionsForView();">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+        </svg>
+        View Questions
+      </li>
+      <li class="nav-item" onclick="navigateTo('attend-quiz', this); fetchQuestionsForQuiz();">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        Attend Quiz
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    
+    <!-- 1. Dashboard Section -->
+    <section id="dashboard" class="page-section active">
+      <h1 class="page-title">Quiz Management System</h1>
+      <p class="page-subtitle">Welcome back. Select an action below to get started.</p>
+      
+      <div class="dashboard-grid">
+        <div class="dash-card" onclick="document.querySelectorAll('.nav-item')[1].click()">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span>Add New Quiz</span>
+        </div>
+        <div class="dash-card" onclick="document.querySelectorAll('.nav-item')[2].click()">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+          </svg>
+          <span>View Questions</span>
+        </div>
+        <div class="dash-card" onclick="document.querySelectorAll('.nav-item')[3].click()">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span>Attend Quiz</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Add Quiz Section -->
+    <section id="add-quiz" class="page-section">
+      <h1 class="page-title">Add New Question</h1>
+      <p class="page-subtitle">Enter the question details and correct answer below.</p>
+      
+      <div class="card">
+        <form id="add-quiz-form">
+          <div class="form-group">
+            <label for="quiz-title">Quiz Title / Subject</label>
+            <input type="text" id="quiz-title" class="form-control" placeholder="e.g., Database Management Systems" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="question">Question Text</label>
+            <textarea id="question" class="form-control" rows="3" placeholder="Enter the question text" required></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="opt-a">Option A</label>
+            <input type="text" id="opt-a" class="form-control" placeholder="First option" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="opt-b">Option B</label>
+            <input type="text" id="opt-b" class="form-control" placeholder="Second option" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="opt-c">Option C</label>
+            <input type="text" id="opt-c" class="form-control" placeholder="Third option" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="opt-d">Option D</label>
+            <input type="text" id="opt-d" class="form-control" placeholder="Fourth option" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="correct-answer">Correct Answer</label>
+            <select id="correct-answer" class="form-control" required>
+              <option value="" disabled selected>Select the correct option</option>
+              <option value="A">Option A</option>
+              <option value="B">Option B</option>
+              <option value="C">Option C</option>
+              <option value="D">Option D</option>
+            </select>
+          </div>
+          
+          <button type="submit" class="btn-primary">Save Question</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. View Questions Section -->
+    <section id="view-questions" class="page-section">
+      <h1 class="page-title">Question Bank</h1>
+      <p class="page-subtitle">All questions currently stored in the database.</p>
+      
+      <div id="questions-container">
+        <!-- Questions rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- 4. Attend Quiz Section -->
+    <section id="attend-quiz" class="page-section">
+      <h1 class="page-title">Attend Quiz</h1>
+      <p class="page-subtitle">Select the best answer for each question.</p>
+      
+      <form id="attend-quiz-form">
+        <div id="attend-container">
+          <!-- Quiz questions rendered dynamically -->
+        </div>
+        <div id="submit-quiz-container" style="display: none; margin-bottom: 40px;">
+          <button type="submit" class="btn-primary">Submit Quiz</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 5. Result View Section -->
+    <section id="result-view" class="page-section">
+      <div class="card result-card">
+        <svg class="result-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <h1 class="page-title">Quiz Completed!</h1>
+        <p class="page-subtitle">Here is your final score based on the questions you answered.</p>
+        
+        <div class="score-text" id="final-score">0 / 0</div>
+        
+        <button class="btn-secondary" onclick="document.querySelectorAll('.nav-item')[0].click()">Return to Dashboard</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // --- GLOBAL VARIABLES ---
+    const API_URL = 'http://localhost:8080/api/questions';
+    let currentQuizQuestions = [];
+
+    // --- NAVIGATION LOGIC ---
+    function navigateTo(sectionId, navElement) {
+      // Hide all sections
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      // Show target section
+      document.getElementById(sectionId).classList.add('active');
+      
+      // Update sidebar active state
+      if (navElement) {
+        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+        navElement.classList.add('active');
+      }
+    }
+
+    // --- UTILS ---
+    function escapeHtml(unsafe) {
+      if (!unsafe) return '';
+      return unsafe
+           .replace(/&/g, "&amp;")
+           .replace(/</g, "&lt;")
+           .replace(/>/g, "&gt;")
+           .replace(/"/g, "&quot;")
+           .replace(/'/g, "&#039;");
+    }
+
+    // --- ADD QUIZ LOGIC ---
+    document.getElementById('add-quiz-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Saving...';
+      submitBtn.disabled = true;
+
+      const questionData = {
+        subject: document.getElementById('quiz-title').value,
+        questionText: document.getElementById('question').value,
+        optionA: document.getElementById('opt-a').value,
+        optionB: document.getElementById('opt-b').value,
+        optionC: document.getElementById('opt-c').value,
+        optionD: document.getElementById('opt-d').value,
+        correctAnswer: document.getElementById('correct-answer').value
+      };
+
+      fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(questionData)
+      })
+      .then(response => {
+        if (!response.ok) throw new Error('Network response was not ok');
+        return response.json();
+      })
+      .then(data => {
+        alert('Question saved successfully!');
+        document.getElementById('add-quiz-form').reset();
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('Failed to save question. Make sure the Java server is running.');
+      })
+      .finally(() => {
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+      });
+    });
+
+    // --- VIEW QUESTIONS LOGIC ---
+    function fetchQuestionsForView() {
+      const container = document.getElementById('questions-container');
+      container.innerHTML = '<div style="text-align: center; color: var(--text-secondary); padding: 40px;">Loading questions...</div>';
+
+      fetch(API_URL)
+        .then(response => {
+          if (!response.ok) throw new Error('Network response was not ok');
+          return response.json();
+        })
+        .then(data => {
+          if (!data || data.length === 0) {
+            container.innerHTML = '<div style="text-align: center; color: var(--text-secondary); padding: 40px;">No questions found in the database. Add some first!</div>';
+            return;
+          }
+
+          container.innerHTML = '';
+          data.forEach((q, index) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            
+            const isACorrect = q.correctAnswer === 'A' ? 'correct' : '';
+            const isBCorrect = q.correctAnswer === 'B' ? 'correct' : '';
+            const isCCorrect = q.correctAnswer === 'C' ? 'correct' : '';
+            const isDCorrect = q.correctAnswer === 'D' ? 'correct' : '';
+
+            card.innerHTML = `
+              <span class="quiz-badge">${escapeHtml(q.subject)}</span>
+              <h3>${index + 1}. ${escapeHtml(q.questionText)}</h3>
+              <ul class="options-list">
+                <li class="option-item ${isACorrect}"><span class="option-label">A</span>${escapeHtml(q.optionA)}</li>
+                <li class="option-item ${isBCorrect}"><span class="option-label">B</span>${escapeHtml(q.optionB)}</li>
+                <li class="option-item ${isCCorrect}"><span class="option-label">C</span>${escapeHtml(q.optionC)}</li>
+                <li class="option-item ${isDCorrect}"><span class="option-label">D</span>${escapeHtml(q.optionD)}</li>
+              </ul>
+            `;
+            container.appendChild(card);
+          });
+        })
+        .catch(error => {
+          console.error('Error fetching questions:', error);
+          container.innerHTML = '<div style="text-align: center; color: var(--accent-red); padding: 40px;">Failed to load questions. Make sure the Java server is running.</div>';
+        });
+    }
+
+    // --- ATTEND QUIZ LOGIC ---
+    function fetchQuestionsForQuiz() {
+      const container = document.getElementById('attend-container');
+      const submitBtnContainer = document.getElementById('submit-quiz-container');
+      
+      container.innerHTML = '<div style="text-align: center; color: var(--text-secondary); padding: 40px;">Loading quiz...</div>';
+      submitBtnContainer.style.display = 'none';
+
+      fetch(API_URL)
+        .then(response => {
+          if (!response.ok) throw new Error('Network response was not ok');
+          return response.json();
+        })
+        .then(data => {
+          if (!data || data.length === 0) {
+            container.innerHTML = '<div style="text-align: center; color: var(--text-secondary); padding: 40px;">No questions available to attend.</div>';
+            return;
+          }
+
+          // Store globally for grading
+          currentQuizQuestions = data;
+          container.innerHTML = '';
+          
+          data.forEach((q, index) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            
+            // Note: input names must be unique per question
+            const groupName = `q_${q.id}`;
+            
+            card.innerHTML = `
+              <span class="quiz-badge">${escapeHtml(q.subject)}</span>
+              <h3>${index + 1}. ${escapeHtml(q.questionText)}</h3>
+              
+              <label class="radio-option">
+                <input type="radio" name="${groupName}" value="A" required>
+                <span>${escapeHtml(q.optionA)}</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="${groupName}" value="B">
+                <span>${escapeHtml(q.optionB)}</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="${groupName}" value="C">
+                <span>${escapeHtml(q.optionC)}</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="${groupName}" value="D">
+                <span>${escapeHtml(q.optionD)}</span>
+              </label>
+            `;
+            container.appendChild(card);
+          });
+          
+          submitBtnContainer.style.display = 'block';
+        })
+        .catch(error => {
+          console.error('Error fetching quiz:', error);
+          container.innerHTML = '<div style="text-align: center; color: var(--accent-red); padding: 40px;">Failed to load quiz. Make sure the Java server is running.</div>';
+        });
+    }
+
+    // --- GRADING LOGIC ---
+    document.getElementById('attend-quiz-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      let score = 0;
+      let total = currentQuizQuestions.length;
+
+      // Grade each question
+      currentQuizQuestions.forEach(q => {
+        const selectedOption = document.querySelector(`input[name="q_${q.id}"]:checked`);
+        if (selectedOption && selectedOption.value === q.correctAnswer) {
+          score++;
+        }
+      });
+
+      // Update Result UI
+      document.getElementById('final-score').textContent = `${score} / ${total}`;
+      
+      // Navigate to Result View (no sidebar item highlight)
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById('result-view').classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      
+      // Reset form
+      this.reset();
+    });
+
+  </script>
+</body>
+</html>
